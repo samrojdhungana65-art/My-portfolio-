@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nexus Labs | Cinematic AI Content</title>
+<meta name="description" content="Nexus Labs is an AI content creation studio producing cinematic commercials, short-form ads, product videos and social media content for modern brands.">
+<link rel="icon" type="image/png" href="nexus-labs-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#ffffff;
+color:#111;
+overflow-x:hidden;
+}
+
+section{
+padding:100px 8%;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+a{
+text-decoration:none;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:22px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(10,10,10,.75);
+backdrop-filter:blur(20px);
+z-index:1000;
+}
+
+.logo{
+display:flex;
+align-items:center;
+}
+
+.logo img{
+display:block;
+height:38px;
+width:auto;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav ul li a{
+color:white;
+font-size:15px;
+font-weight:500;
+}
+
+.nav-toggle{
+display:none;
+width:34px;
+height:34px;
+padding:9px 0;
+background:none;
+border:none;
+cursor:pointer;
+}
+
+.nav-toggle span{
+display:block;
+width:100%;
+height:2px;
+margin-bottom:5px;
+background:white;
+border-radius:2px;
+transition:.3s;
+}
+
+.nav-toggle span:last-child{
+margin-bottom:0;
+}
+
+.nav-toggle.active span:nth-child(1){
+transform:translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.active span:nth-child(2){
+opacity:0;
+}
+
+.nav-toggle.active span:nth-child(3){
+transform:translateY(-7px) rotate(-45deg);
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+color:white;
+background:
+radial-gradient(circle at top right,#4b6cff33,transparent 30%),
+radial-gradient(circle at bottom left,#8f55ff33,transparent 30%),
+#0b0b0b;
+}
+
+.hero-content{
+max-width:760px;
+}
+
+.tag{
+display:inline-block;
+padding:10px 18px;
+border-radius:50px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.12);
+margin-bottom:25px;
+}
+
+.hero h1{
+font-size:72px;
+line-height:1.05;
+font-weight:800;
+margin-bottom:25px;
+}
+
+.gradient{
+background:linear-gradient(to right,#9ab0ff,#c9a8ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:19px;
+line-height:1.8;
+color:#d0d0d0;
+margin-bottom:40px;
+}
+
+.buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.button{
+padding:16px 34px;
+border-radius:50px;
+font-weight:600;
+display:inline-block;
+}
+
+.primary{
+background:white;
+color:black;
+}
+
+.secondary{
+border:1px solid rgba(255,255,255,.2);
+color:white;
+}
+
+.section-title{
+font-size:46px;
+font-weight:800;
+margin-bottom:25px;
+}
+
+.section-text{
+font-size:18px;
+line-height:1.9;
+color:#555;
+max-width:850px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:50px;
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:28px;
+box-shadow:0 10px 40px rgba(0,0,0,.06);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 18px 50px rgba(0,0,0,.1);
+}
+
+.card h3{
+font-size:24px;
+margin-bottom:15px;
+}
+
+.card p{
+line-height:1.8;
+color:#666;
+}
+
+/* WHY CHOOSE */
+
+.why{
+background:#f6f8fb;
+}
+
+/* STATS */
+
+.stats{
+background:#0b0b0b;
+color:white;
+}
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:50px;
+}
+
+.stat{
+padding:40px;
+border-radius:30px;
+background:rgba(255,255,255,.05);
+text-align:center;
+}
+
+.stat h2{
+font-size:48px;
+margin-bottom:10px;
+}
+
+.stat p{
+color:#cfcfcf;
+}
+
+/* TESTIMONIAL */
+
+.testimonials{
+background:white;
+}
+
+.testimonial{
+max-width:800px;
+margin:auto;
+padding:50px;
+border-radius:30px;
+background:#f7f7f7;
+text-align:center;
+}
+
+.testimonial p{
+font-size:20px;
+line-height:1.9;
+color:#555;
+}
+
+.testimonial h4{
+margin-top:25px;
+}
+
+/* FOOTER */
+
+footer{
+background:#0b0b0b;
+color:#999;
+text-align:center;
+padding:50px;
+}
+
+.footer-logo{
+height:42px;
+width:auto;
+margin-bottom:18px;
+}
+
+footer a{
+color:#9ab0ff;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.nav-toggle{
+display:block;
+}
+
+nav ul{
+position:absolute;
+top:100%;
+left:0;
+right:0;
+flex-direction:column;
+align-items:center;
+gap:22px;
+background:rgba(10,10,10,.96);
+backdrop-filter:blur(20px);
+padding:25px 8% 30px;
+display:none;
+}
+
+nav ul.open{
+display:flex;
+}
+
+.hero h1{
+font-size:48px;
+}
+
+.section-title{
+font-size:36px;
+}
+
+.buttons{
+flex-direction:column;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<a href="#" class="logo">
+<img src="nexus-labs-logo.png" alt="Nexus Labs" width="163" height="38">
+</a>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+<span></span>
+<span></span>
+<span></span>
+</button>
+
+</nav>
+
+<section class="hero">
+
+<div class="container hero-content">
+
+<div class="tag">
+AI Content Creation Studio
+</div>
+
+<h1>
+Cinematic AI Content
+<br>
+<span class="gradient">
+for Modern Brands
+</span>
+</h1>
+
+<p>
+Nexus Labs creates cinematic AI commercials, short-form ads,
+product videos and social media content designed to help brands
+stand out in the digital world.
+</p>
+
+<div class="buttons">
+
+<a href="#services" class="button primary">
+View Work
+</a>
+
+<a href="#contact" class="button secondary">
+Contact Us
+</a>
+
+</div>
+
+</div>
+
+</section>
+<section id="about">
+
+<div class="container">
+
+<h2 class="section-title">
+About Nexus Labs
+</h2>
+
+<p class="section-text">
+Nexus Labs is an independent creative studio focused on cinematic
+AI storytelling. We create modern visual content that helps brands
+capture attention and build a stronger digital presence.
+</p>
+
+</div>
+
+</section>
+
+<section class="why">
+
+<div class="container">
+
+<h2 class="section-title">
+Why Choose Nexus Labs
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>⚡ Fast Delivery</h3>
+<p>
+Efficient workflows help deliver projects quickly.
+</p>
+</div>
+
+<div class="card">
+<h3>🎬 Cinematic Quality</h3>
+<p>
+Professional visuals designed to make brands stand out.
+</p>
+</div>
+
+<div class="card">
+<h3>🤖 AI-Powered Workflow</h3>
+<p>
+Modern tools combined with creativity and storytelling.
+</p>
+</div>
+
+<div class="card">
+<h3>💡 Creative Storytelling</h3>
+<p>
+Content built to engage audiences and leave an impression.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="services">
+
+<div class="container">
+
+<h2 class="section-title">
+Services
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>AI Commercial Videos</h3>
+<p>Professional advertisements for modern brands.</p>
+</div>
+
+<div class="card">
+<h3>Short-Form Ads</h3>
+<p>Vertical videos for Instagram, TikTok and YouTube.</p>
+</div>
+
+<div class="card">
+<h3>Product Videos</h3>
+<p>Cinematic visuals that showcase products beautifully.</p>
+</div>
+
+<div class="card">
+<h3>Social Media Content</h3>
+<p>Creative content designed to grow your audience.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="stats">
+
+<div class="container">
+
+<h2 class="section-title">
+Built for Modern Brands
+</h2>
+
+<div class="stats-grid">
+
+<div class="stat">
+<h2>24h</h2>
+<p>Response Time</p>
+</div>
+
+<div class="stat">
+<h2>AI</h2>
+<p>Powered Workflow</p>
+</div>
+
+<div class="stat">
+<h2>100%</h2>
+<p>Creative Focus</p>
+</div>
+
+<div class="stat">
+<h2>∞</h2>
+<p>Future Possibilities</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="testimonials">
+
+<div class="container">
+
+<h2 class="section-title">
+Testimonials
+</h2>
+
+<div class="testimonial">
+
+<p>
+"Focused on delivering cinematic AI content that helps modern brands
+stand out and connect with their audience."
+</p>
+
+<h4>
+— Nexus Labs
+</h4>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="contact" id="contact">
+
+<div class="container">
+
+<h2 class="section-title">
+Let's Work Together
+</h2>
+
+<p class="section-text">
+Ready to create powerful AI content for your brand?
+</p>
+
+<a href="mailto:Samrojdhungana65@gmail.com" style="display:inline-block;margin-top:30px;font-size:20px;font-weight:600;color:#4b6cff;">
+Samrojdhungana65@gmail.com
+</a>
+
+</div>
+
+</section>
+
+<footer>
+
+<img src="nexus-labs-logo.png" alt="Nexus Labs" class="footer-logo" width="180" height="42">
+
+<p>
+Cinematic AI Content for Modern Brands
+</p>
+
+<br>
+
+<p>
+<a href="mailto:Samrojdhungana65@gmail.com">Samrojdhungana65@gmail.com</a>
+</p>
+
+<br>
+
+<p>
+© 2026 Nexus Labs. All rights reserved.
+</p>
+
+</footer>
+
+<script>
+const navToggle = document.querySelector('.nav-toggle');
+const navMenu = document.querySelector('nav ul');
+
+navToggle.addEventListener('click', () => {
+const isOpen = navMenu.classList.toggle('open');
+navToggle.classList.toggle('active');
+navToggle.setAttribute('aria-expanded', isOpen);
+});
+
+navMenu.querySelectorAll('a').forEach(link => {
+link.addEventListener('click', () => {
+navMenu.classList.remove('open');
+navToggle.classList.remove('active');
+navToggle.setAttribute('aria-expanded', 'false');
+});
+});
+</script>
+
+</body>
+</html>
